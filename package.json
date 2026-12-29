@@ -1,0 +1,31 @@
+{
+  "name": "delaware-franchise-tax",
+  "version": "1.0.0",
+  "description": "Delaware franchise tax calculator: authorized shares vs assumed par value, LLC annual tax, late charges and dissolution costs. CLI and TypeScript library with zero dependencies.",
+  "keywords": ["delaware", "franchise-tax", "assumed-par-value", "c-corp", "llc", "startup", "stripe-atlas", "clerky", "tax-calculator", "cli"],
+  "homepage": "https://delaware.kborsystems.com",
+  "repository": { "type": "git", "url": "git+https://github.com/rkmasiello/delaware-franchise-tax.git" },
+  "bugs": "https://github.com/rkmasiello/delaware-franchise-tax/issues",
+  "license": "MIT",
+  "author": "KBOR Systems LLC (https://kborsystems.com)",
+  "type": "module",
+  "sideEffects": false,
+  "bin": { "delaware-franchise-tax": "dist/cli.js" },
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.ts",
+  "files": ["dist"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "tsc",
+    "pretest": "npm run build && tsc -p test",
+    "test": "node --test test/calc.test.ts",
+    "prepublishOnly": "npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}
